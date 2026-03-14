@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del Capo Pizzaria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="store-page pizzaria-page">
+    <div class="store-header">
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        <img src="image1.png" alt="Del Capo" class="store-logo-small">
+        <h1>Del Capo Pizzaria</h1>
+    </div>
+
+    <div class="store-container">
+        <div class="order-section">
+            <h2><i class="fas fa-pizza-slice"></i> Monte sua Pizza</h2>
+            
+            <div class="form-group">
+                <label><i class="fas fa-arrows-alt"></i> Tamanho</label>
+                <select id="tamanhoPizza" class="styled-select"></select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-cheese"></i> Sabores <span id="maxSabores" class="badge">max: 1</span></label>
+                <div id="saboresPizza" class="sabores-container"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-circle"></i> Borda</label>
+                    <select id="bordaPizza" class="styled-select"></select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-wine-bottle"></i> Bebida</label>
+                    <select id="bebida" class="styled-select"></select>
+                </div>
+            </div>
+
+            <div class="total-box">
+                <span>Total:</span>
+                <span class="price">R$ <span id="totalPizza">0</span></span>
+            </div>
+
+            <button onclick="addPizza()" class="btn-add">
+                <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <div class="cart-section">
+            <h2><i class="fas fa-shopping-cart"></i> Meu Carrinho</h2>
+            <div id="carrinhoPizzaria" class="cart-container"></div>
+            <div class="cart-actions">
+                <button onclick="finalizarPedido('pizzaria')" class="btn-checkout">
+                    <i class="fas fa-check"></i> Fazer Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

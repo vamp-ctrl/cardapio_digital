@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="painel-page">
+    <div class="painel-container" id="painelContainer">
+        <div class="login-screen" id="loginScreen">
+            <div class="login-box">
+                <i class="fas fa-lock"></i>
+                <h2>Acesso Restrito</h2>
+                <p>Digite a senha para acessar o painel</p>
+                <input type="password" id="senhaPainel" placeholder="Senha" class="login-input">
+                <button onclick="verificarAcesso()" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Acessar
+                </button>
+                <div class="login-error" id="loginError"></div>
+            </div>
+        </div>
+
+        <div class="painel-content" id="painelContent" style="display: none;">
+            <div class="painel-header">
+                <h1><i class="fas fa-chart-line"></i> Painel de Pedidos</h1>
+                <div class="header-actions">
+                    <button onclick="abrirCaixaDialogo()" class="btn-abrir-caixa">
+                        <i class="fas fa-cash-register"></i> Abrir Caixa
+                    </button>
+                    <button onclick="alternarResumo()" class="btn-ocultar" id="btnOcultar">
+                        <i class="fas fa-eye-slash"></i> Ocultar Resumo
+                    </button>
+                    <button onclick="sairPainel()" class="btn-sair">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+
+            <div class="caixa-card" id="caixaCard">
+                <div class="caixa-header">
+                    <h3><i class="fas fa-cash-register"></i> Caixa do Dia</h3>
+                    <span class="caixa-status" id="caixaStatus">Fechado</span>
+                </div>
+                <div class="caixa-resumo" id="caixaResumo" style="display: none;">
+                    <div class="caixa-info">
+                        <div class="info-item">
+                            <span class="info-label">Abertura:</span>
+                            <span class="info-value" id="caixaAbertura">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Funcionário:</span>
+                            <span class="info-value" id="caixaFuncionario">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fundo Inicial:</span>
+                            <span class="info-value" id="caixaFundo">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <button onclick="fecharCaixa()" class="btn-fechar-caixa">
+                        <i class="fas fa-lock"></i> Fechar Caixa
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-selector">
+                <button onclick="alterarDia(-1)" class="btn-data">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="data-atual" onclick="abrirCalendario()">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="dataSelecionada"></span>
+                </div>
+                <button onclick="alterarDia(1)" class="btn-data">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button onclick="voltarParaHoje()" class="btn-hoje">
+                    <i class="fas fa-calendar-check"></i> Hoje
+                </button>
+            </div>
+
+            <div id="resumoContainer">
+                <div class="resumo-dia">
+                    <div class="resumo-card total-geral">
+                        <i class="fas fa-chart-pie"></i>
+                        <div>
+                            <span class="resumo-label">Total do Dia</span>
+                            <span class="resumo-valor" id="totalDia">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="resumo-card pagamento credito">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <span class="resumo-label">Crédito</span>
+                            <span class="resumo-valor" id="totalCredito">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="resumo-card pagamento debito">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <span class="resumo-label">Débito</span>
+                            <span class="resumo-valor" id="totalDebito">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="resumo-card pagamento pix">
+                        <i class="fas fa-qrcode"></i>
+                        <div>
+                            <span class="resumo-label">PIX</span>
+                            <span class="resumo-valor" id="totalPix">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="resumo-card pagamento dinheiro">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div>
+                            <span class="resumo-label">Dinheiro</span>
+                            <span class="resumo-valor" id="totalDinheiro">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="painel-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-pizza-slice"></i>
+                        <div>
+                            <span class="stat-value" id="totalPizzas">0</span>
+                            <span class="stat-label">Pizzas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-ice-cream"></i>
+                        <div>
+                            <span class="stat-value" id="totalAcais">0</span>
+                            <span class="stat-label">Açaís</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div>
+                            <span class="stat-value" id="totalPedidos">0</span>
+                            <span class="stat-label">Pedidos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendario-overlay" id="calendarioOverlay" onclick="fecharCalendario()">
+                <div class="calendario-modal" onclick="event.stopPropagation()">
+                    <div class="calendario-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Selecione uma Data</h3>
+                        <button onclick="fecharCalendario()" class="btn-fechar">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="calendario-mes">
+                        <button onclick="alterarMes(-1)" class="btn-mes">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="mesAno"></span>
+                        <button onclick="alterarMes(1)" class="btn-mes">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendario-dias" id="calendarioDias"></div>
+                    <div class="calendario-legenda">
+                        <span><i class="fas fa-circle" style="color: var(--success);"></i> Dias com vendas</span>
+                        <span><i class="fas fa-circle" style="color: #ccc;"></i> Sem vendas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="painel-filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="pizzaria">Pizzaria</button>
+                <button class="filter-btn" data-filter="acai">Açaí</button>
+                <button class="print-btn" onclick="imprimirRelatorioDia()">
+                    <i class="fas fa-print"></i> Imprimir Relatório
+                </button>
+            </div>
+
+            <div id="pedidosLista" class="pedidos-grid"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalPagamento" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-money-bill-wave"></i> Forma de Pagamento</h3>
+                <button onclick="fecharModalPagamento()" class="btn-fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="pedidoInfo"></p>
+                <div class="pagamento-opcoes">
+                    <button onclick="selecionarPagamento('credito')" class="pagamento-btn credito">
+                        <i class="fas fa-credit-card"></i>
+                        Crédito
+                    </button>
+                    <button onclick="selecionarPagamento('debito')" class="pagamento-btn debito">
+                        <i class="fas fa-credit-card"></i>
+                        Débito
+                    </button>
+                    <button onclick="selecionarPagamento('pix')" class="pagamento-btn pix">
+                        <i class="fas fa-qrcode"></i>
+                        PIX
+                    </button>
+                    <button onclick="selecionarPagamento('dinheiro')" class="pagamento-btn dinheiro">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Dinheiro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalAbrirCaixa" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cash-register"></i> Abrir Caixa</h3>
+                <button onclick="fecharModalAbrirCaixa()" class="btn-fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nome do Funcionário</label>
+                    <input type="text" id="funcionarioNome" class="modal-input" placeholder="Digite seu nome">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-coins"></i> Fundo de Troco Inicial</label>
+                    <input type="number" id="fundoInicial" class="modal-input" value="0" min="0" step="0.01">
+                </div>
+                <button onclick="confirmarAbrirCaixa()" class="btn-confirmar">
+                    <i class="fas fa-check"></i> Confirmar Abertura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalFecharCaixa" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-lock"></i> Fechar Caixa</h3>
+                <button onclick="fecharModalFecharCaixa()" class="btn-fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="resumo-fechamento" id="resumoFechamento"></div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill"></i> Valor em Dinheiro</label>
+                    <input type="number" id="valorDinheiro" class="modal-input" step="0.01" placeholder="0,00">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> Valor em Cartão</label>
+                    <input type="number" id="valorCartao" class="modal-input" step="0.01" placeholder="0,00">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-qrcode"></i> Valor em PIX</label>
+                    <input type="number" id="valorPix" class="modal-input" step="0.01" placeholder="0,00">
+                </div>
+                <button onclick="confirmarFecharCaixa()" class="btn-confirmar">
+                    <i class="fas fa-check"></i> Confirmar Fechamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

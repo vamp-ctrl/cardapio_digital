@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explosão Açaí</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="store-page acai-page">
+    <div class="store-header">
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        <img src="image2.png" alt="Explosão Açaí" class="store-logo-small">
+        <h1>Explosão Açaí</h1>
+    </div>
+
+    <div class="store-container">
+        <div class="order-section">
+            <h2><i class="fas fa-ice-cream"></i> Monte seu Açaí</h2>
+            
+            <div class="form-group">
+                <label><i class="fas fa-arrows-alt"></i> Tamanho</label>
+                <select id="tamanhoAcai" class="styled-select">
+                    <option value="19" data-max="4">296ml - R$19</option>
+                    <option value="23" data-max="5">414ml - R$23</option>
+                    <option value="27" data-max="5">473ml - R$27</option>
+                    <option value="35" data-max="6">710ml - R$35</option>
+                    <option value="47" data-max="6">945ml - R$47</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-candy-cane"></i> Acompanhamentos (Grátis)</label>
+                <div id="acompanhamentos" class="grid-container"></div>
+                <div class="counter" id="contadorAcai">0 / 4 acompanhamentos</div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-star"></i> Adicionais Extras</label>
+                <div id="adicionaisExtras" class="grid-container"></div>
+            </div>
+
+            <div class="total-box">
+                <span>Total:</span>
+                <span class="price">R$ <span id="totalAcai">0</span></span>
+            </div>
+
+            <button onclick="addAcai()" class="btn-add">
+                <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <div class="cart-section" id="acaiCart">
+            <h2><i class="fas fa-shopping-cart"></i> Meu Carrinho</h2>
+            <div id="carrinhoAcai" class="cart-container"></div>
+            <div class="cart-actions">
+                <button onclick="finalizarPedido('acai')" class="btn-checkout">
+                    <i class="fas fa-check"></i> Fazer Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
